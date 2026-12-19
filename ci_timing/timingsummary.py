@@ -11,6 +11,7 @@ import json
 import os
 import platform
 import subprocess
+import time
 
 _records = []  # (worker, nodeid, start, stop, duration)
 
@@ -21,8 +22,11 @@ def pytest_runtest_logreport(report):
     node = getattr(report, "node", None)
     worker = node.gateway.id if node is not None else "main"
     path = report.nodeid.split("::")[0] or report.location[0]
-    _records.append((worker, path, report.start, report.stop,
-                     report.duration))
+    stop = getattr(report, "stop", None)
+    if stop is None:  # pytest < 7.x: approximate with time of receipt
+        stop = time.time()
+    start = getattr(report, "start", stop - report.duration)
+    _records.append((worker, path, start, stop, report.duration))
 
 
 def _cpu_model():
