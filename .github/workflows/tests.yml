@@ -44,6 +44,7 @@ jobs:
       contents: read
     name: "Python ${{ matrix.python-version }} on ${{ matrix.os }} ${{ matrix.name-suffix }}"
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
 
     strategy:
       fail-fast: false
@@ -324,7 +325,8 @@ jobs:
             export PYTEST_ADDOPTS="-k 'not test_backends_interactive'"
           fi
           export PYTHONPATH="$PWD/ci_timing"
-          pytest -p timingsummary -rfEsXR -n auto \
+          export SPAWN_ONLY=1
+          pytest -p timingsummary -p spawnonly -rfEsXR -n auto \
             --maxfail=50 --timeout=300 --durations=25 \
             --cov-report=xml --cov=lib --log-level=DEBUG --color=yes
 
