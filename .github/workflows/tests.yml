@@ -324,7 +324,7 @@ jobs:
             export PYTEST_ADDOPTS="-k 'not test_backends_interactive'"
           fi
           export PYTHONPATH="$PWD/ci_timing"
-          pytest -p timingsummary -rfEsXR -n auto \
+          pytest -p timingsummary -rfEsXR -n logical \
             --maxfail=50 --timeout=300 --durations=25 \
             --cov-report=xml --cov=lib --log-level=DEBUG --color=yes
 
