@@ -1,0 +1,36 @@
+name: Xvfb xkbcomp deadlock reproducer
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repro:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, ubuntu-22.04]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -yy
+          # Xvfb and xkbcomp come from the runner image; make sure they exist.
+          sudo apt-get install -yy --no-install-recommends \
+            xvfb x11-utils x11-xkb-utils \
+            libegl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 \
+            libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-xinerama0 libxcb-shape0
+          python -m pip install --only-binary :all: PySide6 PyQt6
+      - name: Run reproducer
+        run: bash repro.sh
