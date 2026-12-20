@@ -20,17 +20,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - name: Install dependencies
         run: |
           sudo apt-get update -yy
-          # Xvfb and xkbcomp come from the runner image; make sure they exist.
-          sudo apt-get install -yy --no-install-recommends \
-            xvfb x11-utils x11-xkb-utils \
-            libegl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 \
-            libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-xinerama0 libxcb-shape0
-          python -m pip install --only-binary :all: PySide6 PyQt6
+          sudo apt-get install -yy --no-install-recommends xvfb x11-utils x11-xkb-utils
       - name: Run reproducer
         run: bash repro.sh
