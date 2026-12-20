@@ -26,3 +26,10 @@ jobs:
           sudo apt-get install -yy --no-install-recommends xvfb x11-utils x11-xkb-utils
       - name: Run reproducer
         run: bash repro.sh
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run pyvirtualdisplay reproducer
+        run: |
+          python -m pip install pyvirtualdisplay==3.0
+          timeout 300 python pvd_repro.py
