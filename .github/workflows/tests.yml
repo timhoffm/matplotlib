@@ -297,7 +297,7 @@ jobs:
               echo "::endgroup::"
             done
           ) &
-          pytest -p timingsummary -p spawnonly -rfEsXR -n 1 -v \
+          pytest -p timingsummary -p spawnonly -o xvfb_args=-noreset -rfEsXR -n 1 -v \
             --maxfail=50 --timeout=300 --timeout-method=thread --durations=25 \
             --cov-report=xml --cov=lib --log-level=DEBUG --color=yes
 
