@@ -328,7 +328,7 @@ jobs:
           # pipe; on ubuntu-24.04 each server reset adds ~1 KiB of xkbcomp warnings
           # to it, and once it is full (~56 resets) xkbcomp and Xvfb deadlock,
           # blocking all GUI tests.
-          pytest -p timingsummary -rfEsXR -o xvfb_args=-noreset -n auto \
+          pytest -p timingsummary -rfEsXR -o xvfb_args=-noreset -n auto --dist worksteal \
             --maxfail=50 --timeout=300 --durations=25 \
             --cov-report=xml --cov=lib --log-level=DEBUG --color=yes
 
